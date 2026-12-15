@@ -18,10 +18,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Lint TypeScript
-        run: npm run lint
-        continue-on-error: true
-  
+      - name: Unit Test TypeScript
+        run: npm run test:unit
+        continue-on-error: false
   test:
     needs: [lint]
     runs-on: ubuntu-latest
