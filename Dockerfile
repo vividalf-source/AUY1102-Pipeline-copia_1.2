@@ -4,15 +4,13 @@ WORKDIR /usr/src/app
 
 COPY package*.json ./
 
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 COPY . .
 
-RUN npm run lint
-
-RUN npm run test:unit
-
-RUN npm run build
+RUN npm run lint && \
+    npm run test:unit && \
+    npm run build
 
 USER node
 
