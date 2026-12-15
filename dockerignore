@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+.npmrc
+credentials.yml
+.env
+.env.*
+coverage
+dist
+npm-debug.log

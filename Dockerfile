@@ -1,7 +1,17 @@
-FROM node:14-alpine3.16
+FROM node:22-alpine
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm ci --ignore-scripts
 
 COPY . .
 
-WORKDIR /usr/src/app/
+RUN npm run lint && \
+    npm run test:unit && \
+    npm run build
 
-RUN npm version
+USER node
+
+CMD ["node", "dist/index.js"]
